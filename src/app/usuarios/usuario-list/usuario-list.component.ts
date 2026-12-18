@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { getApiErrorMessage } from '../../core/utils/api-error.helper';
 import { UsuarioResponse, ROLES, ROL_LABELS, Rol } from '../../core/models/usuario.model';
 import { UsuarioFormComponent } from '../usuario-form/usuario-form.component';
 import { UsuarioService } from '../usuario.service';
@@ -39,8 +40,9 @@ export class UsuarioListComponent implements OnInit {
         this.usuarios = data;
         this.cargando = false;
       },
-      error: () => {
-        this.mostrarMensaje('Error al cargar la lista de usuarios');
+      error: (error) => {
+        const mensaje = this.mensajeErrorVisible(error, 'No fue posible cargar la lista de usuarios.');
+        if (mensaje) this.mostrarMensaje(mensaje);
         this.cargando = false;
       }
     });
@@ -60,16 +62,25 @@ export class UsuarioListComponent implements OnInit {
   eliminar(usuario: UsuarioResponse): void {
     if (!confirm(`¿Eliminar al usuario "${usuario.username}"?`)) return;
 
-    this.usuarioService.eliminar(usuario.username).subscribe({
+    this.usuarioService.eliminar(usuario.id).subscribe({
       next: () => {
         this.mostrarMensaje('Usuario eliminado correctamente');
         this.buscar();
       },
-      error: () => this.mostrarMensaje('Error al eliminar el usuario')
+      error: (error) => {
+        const mensaje = this.mensajeErrorVisible(error, 'No fue posible eliminar el usuario.');
+        if (mensaje) this.mostrarMensaje(mensaje);
+      }
     });
   }
 
   private mostrarMensaje(mensaje: string): void {
     this.snackBar.open(mensaje, 'Cerrar', { duration: 3000 });
+  }
+
+  private mensajeErrorVisible(error: { status: number; error?: unknown }, fallback: string): string {
+    // El interceptor ya atiende la expiración y los permisos denegados.
+    if (error.status === 401 || error.status === 403) return '';
+    return getApiErrorMessage(error as import('@angular/common/http').HttpErrorResponse, fallback);
   }
 }

@@ -20,11 +20,20 @@ const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
+      { path: 'reservaciones', loadChildren: () => import('./reserva/reserva.module').then(m => m.ReservaModule) },
+      { path: 'habitaciones', loadChildren: () => import('./habitacion/habitacion.module').then(m => m.HabitacionModule) },
+      { path: 'huespedes', loadChildren: () => import('./huesped/huesped.module').then(m => m.HuespedModule) },
       {
         path: 'usuarios',
         canActivate: [roleGuard],
         data: { roles: [ROLES[0]]},
         loadChildren: () => import('./usuarios/usuarios.module').then(m => m.UsuariosModule)
+      },
+      {
+        path: 'reportes',
+        canActivate: [roleGuard],
+        data: { roles: [ROLES[0]] },
+        loadChildren: () => import('./reserva/reportes/reportes.module').then(m => m.ReportesModule)
       }
     ]
   },

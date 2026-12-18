@@ -1,0 +1,7 @@
+<h1 class="titulo-pagina">Reportes</h1>
+<p class="subtitulo">Consulta el histórico de reservaciones o agrúpalas por estado.</p>
+<button mat-raised-button color="primary" (click)="historico()">Histórico de reservas</button>
+<button mat-button (click)="porEstado()">Reservas por estado</button>
+<p *ngIf="cargando">Cargando reporte...</p>
+<p *ngIf="error" role="alert">No fue posible consultar el reporte.</p>
+<pre *ngIf="!cargando && !error && datos !== null">{{ datos | json }}</pre>

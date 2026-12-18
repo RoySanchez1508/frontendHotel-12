@@ -1,0 +1,41 @@
+<h1 class="titulo-pagina">Huéspedes</h1>
+<p class="subtitulo">Consulta los huéspedes registrados en el sistema</p>
+<button mat-raised-button color="primary" (click)="abrirFormulario()">Registrar huésped</button>
+
+<p *ngIf="cargando">Cargando huéspedes...</p>
+<p *ngIf="error" role="alert">{{ errorMessage }}</p>
+<p *ngIf="!cargando && !error && huespedes.length === 0">No hay huéspedes registrados.</p>
+
+<div class="mat-elevation-z2" *ngIf="!cargando && !error && huespedes.length > 0">
+  <table mat-table [dataSource]="huespedes">
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let huesped">{{ huesped.nombre }} {{ huesped.apellidoPaterno }} {{ huesped.apellidoMaterno }}</td>
+    </ng-container>
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Correo</th>
+      <td mat-cell *matCellDef="let huesped">{{ huesped.email }}</td>
+    </ng-container>
+    <ng-container matColumnDef="telefono">
+      <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+      <td mat-cell *matCellDef="let huesped">{{ huesped.telefono }}</td>
+    </ng-container>
+    <ng-container matColumnDef="documento">
+      <th mat-header-cell *matHeaderCellDef>Documento</th>
+      <td mat-cell *matCellDef="let huesped">{{ huesped.tipoDeDocumento }} · {{ huesped.numeroDeDocumento }}</td>
+    </ng-container>
+    <ng-container matColumnDef="nacionalidad">
+      <th mat-header-cell *matHeaderCellDef>Nacionalidad</th>
+      <td mat-cell *matCellDef="let huesped">{{ huesped.nacionalidad }}</td>
+    </ng-container>
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let huesped">
+        <button mat-button (click)="abrirFormulario(huesped)">Editar</button>
+        <button *ngIf="esAdmin" mat-button color="warn" (click)="eliminar(huesped)">Eliminar</button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="esAdmin ? ['nombre', 'email', 'telefono', 'documento', 'nacionalidad', 'acciones'] : ['nombre', 'email', 'telefono', 'documento', 'nacionalidad', 'acciones']"></tr>
+    <tr mat-row *matRowDef="let row; columns: esAdmin ? ['nombre', 'email', 'telefono', 'documento', 'nacionalidad', 'acciones'] : ['nombre', 'email', 'telefono', 'documento', 'nacionalidad', 'acciones']"></tr>
+  </table>
+</div>

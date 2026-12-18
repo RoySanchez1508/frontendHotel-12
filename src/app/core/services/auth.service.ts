@@ -12,7 +12,7 @@ import { JwtHelper } from '../utils/jwt.helper';
 })
 export class AuthService {
 
-  private readonly loginUrl = `${environment.authUrl}/api/login`;
+  private readonly loginUrl = `${environment.apiUrl}/api/login`;
   private readonly tokenKey = 'auth_token';
 
   constructor(
@@ -24,19 +24,19 @@ export class AuthService {
     return this.http.post<AuthResponse>(this.loginUrl, credentials).pipe(
       tap((res) => {
         if (res?.token) {
-          localStorage.setItem(this.tokenKey, res.token);
+          sessionStorage.setItem(this.tokenKey, res.token);
         }
       })
     );
   }
 
   logout(): void {
-    localStorage.removeItem(this.tokenKey);
+    sessionStorage.removeItem(this.tokenKey);
     this.router.navigate(['/auth/login']);
   }
 
   getToken(): string | null {
-    return localStorage.getItem(this.tokenKey);
+    return sessionStorage.getItem(this.tokenKey);
   }
 
   isAuthenticated(): boolean {

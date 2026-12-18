@@ -1,0 +1,40 @@
+<h2 mat-dialog-title>{{ esEdicion ? 'Editar' : 'Nueva' }} reservación</h2>
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Huésped</mat-label>
+      <mat-select formControlName="idHuesped"><mat-error *ngIf="form.get('idHuesped')?.hasError('backend')">{{ form.get('idHuesped')?.getError('backend') }}</mat-error>
+        <mat-option *ngFor="let huesped of huespedes" [value]="huesped.id">{{ huesped.nombre }} · {{ huesped.email }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('idHuesped')?.invalid">Selecciona un huésped.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Habitación disponible</mat-label>
+      <mat-select formControlName="idHabitacion"><mat-error *ngIf="form.get('idHabitacion')?.hasError('backend')">{{ form.get('idHabitacion')?.getError('backend') }}</mat-error>
+        <mat-option *ngFor="let habitacion of habitaciones" [value]="habitacion.id">{{ habitacion.numeroHabitacion }} · {{ habitacion.tipoDeHabitacion }} ({{ habitacion.estadoHabitacion }})</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('idHabitacion')?.invalid">Selecciona una habitación.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha de entrada</mat-label>
+      <input matInput type="date" formControlName="fechaEntrada"><mat-error *ngIf="form.get('fechaEntrada')?.hasError('backend')">{{ form.get('fechaEntrada')?.getError('backend') }}</mat-error>
+      <mat-error *ngIf="form.get('fechaEntrada')?.invalid">Ingresa la fecha de entrada.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha de salida</mat-label>
+      <input matInput type="date" formControlName="fechaSalida"><mat-error *ngIf="form.get('fechaSalida')?.hasError('backend')">{{ form.get('fechaSalida')?.getError('backend') }}</mat-error>
+      <mat-error *ngIf="form.get('fechaSalida')?.invalid">Ingresa la fecha de salida.</mat-error>
+    </mat-form-field>
+    <p *ngIf="form.hasError('rangoFechas')" role="alert">La fecha de entrada debe ser anterior a la fecha de salida.</p>
+    <p *ngIf="form.hasError('capacidadHabitacion')" role="alert">
+      El número de personas supera la capacidad de la habitación seleccionada.
+    </p>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Número de personas</mat-label>
+      <input matInput type="number" formControlName="numeroPersonas" min="1"><mat-error *ngIf="form.get('numeroPersonas')?.hasError('backend')">{{ form.get('numeroPersonas')?.getError('backend') }}</mat-error>
+      <mat-error *ngIf="form.get('numeroPersonas')?.invalid">Debe ser al menos una persona.</mat-error>
+    </mat-form-field>
+    <p>El precio total se calcula en el servidor.</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end"><button mat-button type="button" (click)="cancelar()">Cancelar</button><button mat-raised-button color="primary" type="submit" [disabled]="guardando || form.invalid">{{ guardando ? 'Guardando...' : 'Guardar' }}</button></mat-dialog-actions>
+</form>

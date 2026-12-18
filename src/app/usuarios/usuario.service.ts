@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class UsuarioService {
 
-  private readonly baseUrl = `${environment.authUrl}/admin/usuarios`;
+  private readonly baseUrl = `${environment.apiUrl}/api/usuarios`;
 
   constructor(private http: HttpClient) { }
 
@@ -21,11 +21,11 @@ export class UsuarioService {
     return this.http.post<UsuarioResponse>(this.baseUrl, request);
   }
 
-  actualizar(username: string, request: UsuarioRequest): Observable<UsuarioResponse> {
-    return this.http.put<UsuarioResponse>(`${this.baseUrl}/${username}`, request);
+  actualizar(id: number, request: UsuarioRequest): Observable<UsuarioResponse> {
+    return this.http.put<UsuarioResponse>(`${this.baseUrl}/${id}`, request);
   }
 
-  eliminar(username: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${username}`);
+  eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }

@@ -36,7 +36,7 @@
       <button mat-icon-button color="primary" matTooltip="Editar" (click)="abrirFormulario(u)">
         <mat-icon>edit</mat-icon>
       </button>
-      <button mat-icon-button color="warn" matTooltip="Eliminar" (click)="eliminar(u)">
+      <button *ngIf="!u.roles.includes(rolAdmin)" mat-icon-button color="warn" matTooltip="Eliminar" (click)="eliminar(u)">
         <mat-icon>delete</mat-icon>
       </button>
     </td>
